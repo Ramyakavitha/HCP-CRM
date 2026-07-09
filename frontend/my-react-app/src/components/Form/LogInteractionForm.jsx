@@ -31,8 +31,8 @@ const LogInteractionForm = () => {
 
   // Synced state helper
   useEffect(() => {
-    if (form.hcp_name !== hcpSearch && hcpSearch === '') {
-      setHcpSearch(form.hcp_name);
+    if (form.hcp_name !== hcpSearch) {
+      setHcpSearch(form.hcp_name || '');
     }
   }, [form.hcp_name]);
 

@@ -54,7 +54,7 @@ def log_interaction_tool(
 
 @tool
 def edit_interaction_tool(
-    interaction_id: int,
+    interaction_id: Any,
     field: str,
     new_value: str
 ) -> str:

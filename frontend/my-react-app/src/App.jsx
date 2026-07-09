@@ -12,6 +12,7 @@ function App() {
         <section className="form-panel">
           <LogInteractionForm />
         </section>
+        
 
         {/* Right Panel: Chat Assistant */}
         <section className="chat-panel-container">

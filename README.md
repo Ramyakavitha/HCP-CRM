@@ -14,6 +14,75 @@ This is a production-ready, AI-First CRM "Log Interaction" application designed 
 
 ---
 
+## 📐 Architecture
+
+The application uses an **AI-First Hybrid Architecture** combining a React SPA frontend, a FastAPI routing server, and a LangGraph agent orchestration graph:
+
+```mermaid
+graph TD
+    User([Field Representative]) -->|1. Chat Message / Voice Note| Frontend[React SPA / Redux]
+    Frontend -->|2. HTTP POST /api/chat| Backend[FastAPI Backend]
+    Backend -->|3. Invoke Agent| LangGraphAgent[LangGraph Agent Graph]
+    
+    subgraph AI Orchestration Layer
+        LangGraphAgent -->|4. Primary LLM| Llama70B[Llama 3.3 70B]
+        LangGraphAgent -->|Fallback| Llama8B[Llama 3.1 8B]
+        Llama70B -.->|Rate Limit / Error| Llama8B
+        
+        LangGraphAgent -->|Tool Execution| Tools[5 CRM Agent Tools]
+    end
+    
+    subgraph Storage & Local Fallback
+        Tools -->|Database Actions| DB[(SQLite Database)]
+        Backend -.->|Local Regex Fallback on API Outage| LocalParser[Local Fallback Engine]
+        LocalParser -->|Direct Form updates / Seed data| DB
+    end
+    
+    Backend -->|5. Structured payload + Text response| Frontend
+    Frontend -->|6. Redux dispatch updates Form| LeftForm[Structured Form UI]
+```
+
+### Components:
+1. **Frontend (React + Redux)**: Renders the dual-panel Log Interaction screen. Handles UI state via Redux, facilitating real-time field-updates when the AI returns structured extractions.
+2. **Backend (FastAPI)**: Routes client requests, connects to SQLite, and initializes the LangGraph agent. Integrates a **Local Fallback Engine** to guarantee operational continuity even when the Groq API key is rate-limited.
+3. **Agent Layer (LangGraph + Groq)**: Orchestrates the conversation flow using a state graph. Integrates automatic failover between Llama-3.3-70B and Llama-3.1-8B, executing custom tools to log, update, summarize, analyze, or suggest interactions.
+
+---
+
+User
+
+↓
+
+React Frontend
+
+↓
+
+FastAPI Backend
+
+↓
+
+LangGraph Agent
+
+↓
+
+Groq LLM
+
+↓
+
+Tool Execution
+
+↓
+
+Database
+
+↓
+
+Redux Store
+
+↓
+
+Form Updates Automatically
+
 ## 🛠️ Prerequisites
 - **Node.js**: Version 18 or higher
 - **Python**: Version 3.10 or higher
