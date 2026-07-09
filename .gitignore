@@ -1,0 +1,21 @@
+# Local environment files (contains Groq API key!)
+backend/.env
+.env
+
+# SQLite local database
+backend/hcp_crm.db
+*.db
+
+# Python virtual environment and cache
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Node dependencies and build folders
+node_modules/
+dist/
+build/
+.DS_Store
+# Database
+*.db
+backend/*.dbgit commit -m "Remove database from repository"git commit -m "Remove database from repository"
